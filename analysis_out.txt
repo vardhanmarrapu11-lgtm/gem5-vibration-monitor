@@ -1,0 +1,65 @@
+LIMITS rms=0.2002 crest=4.0890 kurt=3.1180 low_e=0.02037 env=0.3381
+
+== baseline ==
+condition              |    accuracy % | false alarm % | imbal recall % | bearing recall %
+                       |     td   full |     td   full |     td   full |     td   full
+nominal                |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+
+== noise level (x nominal sigma) ==
+condition              |    accuracy % | false alarm % | imbal recall % | bearing recall %
+                       |     td   full |     td   full |     td   full |     td   full
+noise x0.5             |  64.20  99.00 |   0.00   0.40 | 100.00 100.00 |  32.90  98.80
+noise x1.0             |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+noise x2.0             |  34.60  79.25 |  67.80  13.80 | 100.00 100.00 |  17.20  67.10
+noise x3.0             |  27.00  67.55 |  93.80  19.20 | 100.00 100.00 |  10.00  46.90
+
+== bearing fault amplitude (x nominal) ==
+condition              |    accuracy % | false alarm % | imbal recall % | bearing recall %
+                       |     td   full |     td   full |     td   full |     td   full
+bearing x0.25          |  49.70  60.50 |   1.80   3.00 | 100.00 100.00 |   0.30  22.90
+bearing x0.50          |  52.80  80.85 |   1.80   3.00 | 100.00 100.00 |   6.80  63.90
+bearing x1.00          |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+bearing x2.00          |  60.35  98.20 |   1.80   3.00 | 100.00 100.00 |  57.80  98.80
+
+== imbalance amplitude (x nominal) ==
+condition              |    accuracy % | false alarm % | imbal recall % | bearing recall %
+                       |     td   full |     td   full |     td   full |     td   full
+imbalance x0.25        |  54.20  84.95 |   1.80   3.00 |  71.00  81.30 |  43.20  89.60
+imbalance x0.50        |  59.20  92.95 |   1.80   3.00 |  94.90  98.50 |  35.60  89.60
+imbalance x1.00        |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+imbalance x2.00        |  57.55  93.70 |   1.80   3.00 | 100.00 100.00 |  28.40  89.60
+
+== operating speed range (limits from 1440-1560 rpm) ==
+condition              |    accuracy % | false alarm % | imbal recall % | bearing recall %
+                       |     td   full |     td   full |     td   full |     td   full
+1440-1560 rpm          |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+1200-1320 rpm          |  59.15  91.00 |   1.20   4.00 | 100.00 100.00 |  28.00  84.70
+1800-1920 rpm          |  55.05  94.20 |   2.00   2.80 | 100.00 100.00 |  25.40  90.50
+1200-1900 rpm          |  57.25  93.35 |   1.40   4.00 | 100.00 100.00 |  27.00  89.50
+
+== speed measurement error (uniform, +/- bound) ==
+condition              |    accuracy % | false alarm % | imbal recall % | bearing recall %
+                       |     td   full |     td   full |     td   full |     td   full
+error +/-0.0%          |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+error +/-0.5%          |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+error +/-1.0%          |  57.90  93.70 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+error +/-2.0%          |  57.90  93.40 |   1.80   3.20 | 100.00 100.00 |  29.10  89.10
+error +/-5.0%          |  57.90  93.20 |   1.80   3.20 | 100.00 100.00 |  29.10  88.70
+
+== limit scale (all limits x factor) ==
+condition              |    accuracy % | false alarm % | imbal recall % | bearing recall %
+                       |     td   full |     td   full |     td   full |     td   full
+limits x0.8            |  47.60  74.30 |  48.00  75.60 | 100.00 100.00 |  53.70  96.00
+limits x0.9            |  54.50  87.45 |  15.40  28.00 | 100.00 100.00 |  40.40  93.40
+limits x1.0            |  57.90  93.65 |   1.80   3.00 | 100.00 100.00 |  29.10  89.60
+limits x1.1            |  57.55  93.20 |   0.20   0.20 |  99.50 100.00 |  19.40  86.70
+limits x1.2            |  54.05  92.40 |   0.00   0.00 |  97.90 100.00 |  10.50  84.80
+limits x1.5            |  45.05  87.00 |   0.00   0.00 |  82.70 100.00 |   0.40  74.00
+
+== detection latency (windows of 100 ms; onset after 10 healthy windows) ==
+fault        trials latched%     mean   median      p95      max pre-onset
+imbalance      2000   100.00     2.97      3.0      3.0        3        0
+bearing        1999   100.00     3.72      3.0      7.0       14        1
+both           2000   100.00     2.98      3.0      3.0        3        0
+
+healthy: 298630 windows, 7613 single-window warnings (2.55%), 9 runs of 1000 falsely latched
